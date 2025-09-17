@@ -1,0 +1,308 @@
+-- Tạo một ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MyGui"
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ 
+-- Tạo một Frame làm GUI chính
+local frame = Instance.new("Frame")
+frame.Name = "MainFrame"
+frame.Size = UDim2.new(0, 400, 0, 400)
+frame.Position = UDim2.new(0.5, -200, 0.5, -200)
+frame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+frame.BackgroundTransparency = 0
+frame.Visible = true
+frame.Parent = screenGui
+ 
+-- Bo góc frame chính
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 20)
+frameCorner.Parent = frame
+ 
+-- Thêm viền trắng xám cho frame
+frame.BorderColor3 = Color3.fromRGB(200, 200, 200)
+frame.BorderSizePixel = 2
+ 
+-- Tạo tiêu đề "Delete Other Enlighten"
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(0, 200, 0, 40)
+titleLabel.Position = UDim2.new(0, 0, 0, 0)
+titleLabel.Text = "Delete Other Enlighten"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+titleLabel.Font = Enum.Font.SourceSansBold
+titleLabel.TextSize = 20
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.TextYAlignment = Enum.TextYAlignment.Center
+titleLabel.Parent = frame
+ 
+-- Bo góc tiêu đề
+local titleLabelCorner = Instance.new("UICorner")
+titleLabelCorner.CornerRadius = UDim.new(0, 10)
+titleLabelCorner.Parent = titleLabel
+ 
+-- Tạo nút Close (X) để xoá GUI hoàn toàn
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.Text = "X"
+closeButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.TextSize = 20
+closeButton.Parent = frame
+ 
+-- Bo góc nút Close
+local closeButtonCorner = Instance.new("UICorner")
+closeButtonCorner.CornerRadius = UDim.new(0, 6)
+closeButtonCorner.Parent = closeButton
+ 
+-- Tạo nút Hide (-) để ẩn GUI
+local hideButton = Instance.new("TextButton")
+hideButton.Size = UDim2.new(0, 30, 0, 30)
+hideButton.Position = UDim2.new(1, -70, 0, 5)
+hideButton.Text = "-"
+hideButton.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+hideButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+hideButton.Font = Enum.Font.SourceSansBold
+hideButton.TextSize = 24
+hideButton.Parent = frame
+ 
+-- Bo góc nút Hide
+local hideButtonCorner = Instance.new("UICorner")
+hideButtonCorner.CornerRadius = UDim.new(0, 6)
+hideButtonCorner.Parent = hideButton
+ 
+-- Tạo "Delete Enlighten Other" label
+local subTitleLabel = Instance.new("TextLabel")
+subTitleLabel.Size = UDim2.new(0, 250, 0, 30)
+subTitleLabel.Position = UDim2.new(0, 0, 0, 60)
+subTitleLabel.Text = "Delete Enlighten Other"
+subTitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+subTitleLabel.BackgroundTransparency = 1
+subTitleLabel.Font = Enum.Font.SourceSans
+subTitleLabel.TextSize = 20
+subTitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+subTitleLabel.TextYAlignment = Enum.TextYAlignment.Center
+subTitleLabel.Parent = frame
+ 
+-- Bo góc phụ đề (TextLabel) - thường text labels không có background nên không cần bo, để đảm bảo đồng nhất, có thể tạo 1 background frame nếu muốn
+ 
+-- Tạo nút On/Off cho "Delete Enlighten Other"
+local onOffButton = Instance.new("TextButton")
+onOffButton.Size = UDim2.new(0, 100, 0, 40)
+onOffButton.Position = UDim2.new(0, 250, 0, 60)
+onOffButton.Text = "Off"
+onOffButton.BackgroundTransparency = 1
+onOffButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+onOffButton.Font = Enum.Font.SourceSansBold
+onOffButton.TextSize = 20
+onOffButton.Parent = frame
+ 
+-- Bo góc nút On/Off
+local onOffButtonCorner = Instance.new("UICorner")
+onOffButtonCorner.CornerRadius = UDim.new(0, 12)
+onOffButtonCorner.Parent = onOffButton
+ 
+-- Tạo "Auto Save Enlighten from Nigger" label
+local autoSaveLabel = Instance.new("TextLabel")
+autoSaveLabel.Size = UDim2.new(0, 250, 0, 30)
+autoSaveLabel.Position = UDim2.new(0, 0, 0, 120)
+autoSaveLabel.Text = "Auto Save Enlighten from Nigger"
+autoSaveLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+autoSaveLabel.BackgroundTransparency = 1
+autoSaveLabel.Font = Enum.Font.SourceSans
+autoSaveLabel.TextSize = 20
+autoSaveLabel.TextXAlignment = Enum.TextXAlignment.Left
+autoSaveLabel.TextYAlignment = Enum.TextYAlignment.Center
+autoSaveLabel.Parent = frame
+ 
+-- Tạo nút On/Off cho "Auto Save Enlighten from Nigger"
+local autoSaveButton = Instance.new("TextButton")
+autoSaveButton.Size = UDim2.new(0, 100, 0, 40)
+autoSaveButton.Position = UDim2.new(0, 250, 0, 120)
+autoSaveButton.Text = "Off"
+autoSaveButton.BackgroundTransparency = 1
+autoSaveButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+autoSaveButton.Font = Enum.Font.SourceSansBold
+autoSaveButton.TextSize = 20
+autoSaveButton.Parent = frame
+ 
+-- Bo góc nút Auto Save
+local autoSaveButtonCorner = Instance.new("UICorner")
+autoSaveButtonCorner.CornerRadius = UDim.new(0, 12)
+autoSaveButtonCorner.Parent = autoSaveButton
+ 
+-- Tạo nút Open khi GUI ẩn
+local openButton = Instance.new("TextButton")
+openButton.Size = UDim2.new(0, 80, 0, 40)
+openButton.Position = UDim2.new(0.5, -40, 0.9, 0)
+openButton.Text = "Open"
+openButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+openButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+openButton.Font = Enum.Font.SourceSansBold
+openButton.TextSize = 20
+openButton.Visible = false
+openButton.Parent = screenGui
+ 
+-- Bo góc nút Open
+local openButtonCorner = Instance.new("UICorner")
+openButtonCorner.CornerRadius = UDim.new(0, 8)
+openButtonCorner.Parent = openButton
+ 
+-- Biến điều khiển trạng thái spam
+local isSpamming = false
+local spamThread = nil
+ 
+-- Hàm gửi tin nhắn vào chat
+local function chatMessage(str)
+    str = tostring(str)
+    local TextChatService = game:GetService("TextChatService")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local isLegacyChat = game:GetService("Players").LocalPlayer:GetAttribute("isLegacyChat") or false
+ 
+    if not isLegacyChat then
+        TextChatService.TextChannels.RBXGeneral:SendAsync(str)
+    else
+        ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(str, "All")
+    end
+end
+ 
+-- Hàm bắt đầu spam tin nhắn
+local function startSpamming()
+    while isSpamming do
+        chatMessage(";enlighten o")
+        chatMessage(";clearinv o")
+        wait(0.01)
+    end
+end
+ 
+-- Hàm dừng spam tin nhắn
+local function stopSpamming()
+    if spamThread then
+        isSpamming = false
+        spamThread = nil
+    end
+end
+ 
+-- Xử lý nút On/Off Delete Enlighten Other
+onOffButton.MouseButton1Click:Connect(function()
+    if isSpamming then
+        stopSpamming()
+        onOffButton.Text = "Off"
+        onOffButton.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+    else
+        isSpamming = true
+        spamThread = coroutine.create(startSpamming)
+        coroutine.resume(spamThread)
+        onOffButton.Text = "On"
+        onOffButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    end
+end)
+ 
+-- Kiểm tra túi đồ liên tục cho Auto Save
+local function autoSaveCheck()
+    while true do
+        if autoSaveButton.Text == "On" then
+            local backpack = game.Players.LocalPlayer.Backpack
+            for _, item in ipairs(backpack:GetChildren()) do
+                if item.Name == "The Arkenstone" then
+                    -- Cầm lên nếu chưa cầm
+                    if not (item.Parent == game.Players.LocalPlayer.Character) then
+                        item.Parent = game.Players.LocalPlayer.Character
+                    end
+                    chatMessage(";reset")
+                    break
+                end
+            end
+        end
+        wait(1)
+    end
+end
+ 
+-- Xử lý nút On/Off Auto Save Enlighten from Nigger
+autoSaveButton.MouseButton1Click:Connect(function()
+    if autoSaveButton.Text == "Off" then
+        autoSaveButton.Text = "On"
+        autoSaveButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+        coroutine.wrap(autoSaveCheck)()
+    else
+        autoSaveButton.Text = "Off"
+        autoSaveButton.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+    end
+end)
+ 
+-- Xử lý nút Close (X) để xoá GUI hoàn toàn
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+ 
+-- Xử lý nút Hide (-) để ẩn GUI và hiện nút Open
+hideButton.MouseButton1Click:Connect(function()
+    frame.Visible = false
+    openButton.Visible = true
+end)
+ 
+-- Xử lý nút Open để hiện lại GUI
+openButton.MouseButton1Click:Connect(function()
+    frame.Visible = true
+    openButton.Visible = false
+end)
+ 
+-- Cho phép kéo GUI (hỗ trợ PC & điện thoại)
+local UserInputService = game:GetService("UserInputService")
+local dragging = false
+local dragInput
+local dragStart
+local startPos
+ 
+local function update(input)
+    local delta = input.Position - dragStart
+    frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
+                               startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+ 
+frame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or
+       input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = frame.Position
+ 
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+ 
+frame.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or
+       input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
+    end
+end)
+ 
+UserInputService.InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        update(input)
+    end
+end)
+ 
+-- Tạo label "made by baohay2011" ở góc dưới bên phải của frame
+local madeByLabel = Instance.new("TextLabel")
+madeByLabel.Size = UDim2.new(0, 150, 0, 20)  -- rộng 150px, cao 20px
+madeByLabel.Position = UDim2.new(1, -160, 1, -30)  -- nằm cách bên phải 10px và cách dưới 10px (150 + 10 = 160; 20 + 10 = 30)
+madeByLabel.Text = "made by baohay2011"
+madeByLabel.TextColor3 = Color3.fromRGB(200, 200, 200)  -- màu chữ trắng nhẹ
+madeByLabel.BackgroundTransparency = 1  -- trong suốt nền
+madeByLabel.Font = Enum.Font.SourceSansItalic
+madeByLabel.TextSize = 10
+madeByLabel.TextXAlignment = Enum.TextXAlignment.Right  -- canh phải
+madeByLabel.TextYAlignment = Enum.TextYAlignment.Bottom  -- canh dưới
+madeByLabel.Parent = frame
+ 
+-- Bo góc label (nếu muốn, label trong suốt nên không thấy rõ, nhưng mình vẫn thêm để đồng bộ)
+local madeByLabelCorner = Instance.new("UICorner")
+madeByLabelCorner.CornerRadius = UDim.new(0, 6)
+madeByLabelCorner.Parent = madeByLabel
