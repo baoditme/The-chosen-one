@@ -1,7 +1,7 @@
 -- Tạo một ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "MyGui"
-screenGui.Parent = game.Players.LocalPlayer:WaitForChild("CoreGui")
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
  
 -- Tạo một Frame làm GUI chính
 local frame = Instance.new("Frame")
