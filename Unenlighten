@@ -306,3 +306,14 @@ madeByLabel.Parent = frame
 local madeByLabelCorner = Instance.new("UICorner")
 madeByLabelCorner.CornerRadius = UDim.new(0, 6)
 madeByLabelCorner.Parent = madeByLabel
+
+local player = game.Players.LocalPlayer
+
+local myGui = player:WaitForChild("PlayerGui"):FindFirstChild("MyGui")
+
+if myGui then
+
+   myGui.Parent = game:GetService("CoreGui")
+else
+   warn("not found")
+end
